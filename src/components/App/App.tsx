@@ -5,19 +5,23 @@ import Description from '../Description/Description';
 import Options from '../Options/Options';
 import Feedback from '../Feedback/Feedback';
 import Notification from '../Notification/Notification';
+import { State, FeedBackType } from '../types/global';
 
-const state = {
+// type FeedBackType = keyof State;
+// type FeedBackType = 'good' | 'neutral' | 'bad';
+
+const state: State = {
   good: 0,
   neutral: 0,
   bad: 0,
 };
 
 export default function App() {
-  const [feedback, setFeedback] = useState(() => {
+  const [feedback, setFeedback] = useState<State>(() => {
     const savedFeedback = localStorage.getItem('feedback');
 
     if (savedFeedback !== null) {
-      return JSON.parse(savedFeedback);
+      return JSON.parse(savedFeedback) as State;
     }
     return state;
     // ======= або варіант 2 через тернарник ============
@@ -26,13 +30,13 @@ export default function App() {
 
     // ======= /через тернарник ============
   });
-  const feedbackTyps = ['good', 'neutral', 'bad'];
-  const totalFeedback = feedback.good + feedback.neutral + feedback.bad;
-  const positiveFeedback = totalFeedback
+  const feedbackTyps: FeedBackType[] = ['good', 'neutral', 'bad'];
+  const totalFeedback: number = feedback.good + feedback.neutral + feedback.bad;
+  const positiveFeedback: number = totalFeedback
     ? Math.round((feedback.good / totalFeedback) * 100)
     : 0;
 
-  const updateFeedback = feedbackType => {
+  const updateFeedback = (feedbackType: FeedBackType): void => {
     setFeedback({
       ...feedback,
       [feedbackType]: feedback[feedbackType] + 1,

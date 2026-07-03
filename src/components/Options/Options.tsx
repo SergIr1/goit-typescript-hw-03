@@ -1,11 +1,19 @@
 import css from './Options.module.css';
+import { FeedBackType } from '../types/global';
+
+interface OptionsProps {
+  textBtns: FeedBackType[];
+  totalFeedback: number;
+  onLeaveFeedback: (type: FeedBackType) => void;
+  onReset: () => void;
+}
 
 export default function Options({
   onLeaveFeedback,
   onReset,
   textBtns,
   totalFeedback,
-}) {
+}: OptionsProps) {
   return (
     <>
       <div className={css.container}>
